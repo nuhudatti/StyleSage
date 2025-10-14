@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StyleSage AI - Revolutionizing Wardrobe Decisions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <style>
+        :root {
+            --primary: #0A0F29;
+            --secondary: #C9A96E;
+            --accent: #2A2D3A;
+            --light: #F5F3F0;
+            --text: #1A1A1A;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--primary);
+            color: white;
+            overflow-x: hidden;
+        }
+        
+        .section {
+            min-height: 100vh;
+            padding: 4rem 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .hero-title {
+            font-size: clamp(2.5rem, 5vw, 5rem);
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #C9A96E 0%, #E8D9B5 50%, #D4AF37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .subtitle {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--secondary);
+            box-shadow: 0 20px 40px rgba(201, 169, 110, 0.2);
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #C9A96E 0%, #E8D9B5 50%, #D4AF37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1;
+        }
+        
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: rgba(201, 169, 110, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background: linear-gradient(to bottom, transparent, var(--secondary), transparent);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+        }
+        
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-content {
+            padding: 2rem;
+            background: rgba(10, 15, 41, 0.7);
+            border: 1px solid rgba(201, 169, 110, 0.3);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .user-persona {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .persona-image {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--secondary);
+        }
+        
+        .market-chart {
+            width: 100%;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-top: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .chart-bar {
+            position: absolute;
+            bottom: 0;
+            width: 60px;
+            background: var(--secondary);
+            border-radius: 5px 5px 0 0;
+            transition: height 1s ease;
+        }
+        
+        .tech-stack {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .tech-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .tech-item:hover {
+            transform: translateY(-5px);
+            background: rgba(201, 169, 110, 0.1);
+        }
+        
+        .tech-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+        
+        .demo-image {
+            width: 100%;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .demo-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        
+        .demo-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        @media (max-width: 768px) {
+            .timeline::after {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+            
+            .user-persona {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="section" id="hero">
+        <div class="text-center max-w-6xl mx-auto">
+            <h1 class="hero-title">StyleSage AI</h1>
+            <p class="subtitle">Revolutionizing Wardrobe Decisions with Artificial Intelligence</p>
+            <div class="flex flex-wrap justify-center gap-6 mt-8">
+                <div class="card text-center p-6 w-64">
+                    <div class="stat-number">17</div>
+                    <p class="text-gray-300">Minutes saved daily</p>
+                </div>
+                <div class="card text-center p-6 w-64">
+                    <div class="stat-number">89%</div>
+                    <p class="text-gray-300">Reduced decision fatigue</p>
+                </div>
+                <div class="card text-center p-6 w-64">
+                    <div class="stat-number">$2.3B</div>
+                    <p class="text-gray-300">Market opportunity</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Statement -->
+    <section class="section" id="problem">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="hero-title mb-4">The Wardrobe Dilemma</h2>
+            <p class="subtitle mb-12">Modern consumers face daily decision paralysis when choosing outfits, leading to stress, wasted time, and dissatisfaction.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="card p-6">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Decision Fatigue</h3>
+                    <p class="text-gray-300">The average person makes 17+ decisions about what to wear each week, draining mental energy.</p>
+                </div>
+                <div class="card p-6">
+                    <div class="feature-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Time Consumption</h3>
+                    <p class="text-gray-300">People spend approximately 30 minutes daily deciding on outfits, totaling 182 hours annually.</p>
+                </div>
+                <div class="card p-6">
+                    <div class="feature-icon">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Wardrobe Inefficiency</h3>
+                    <p class="text-gray-300">Most people wear only 20% of their wardrobe regularly, leading to wasted resources and clutter.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- User Research -->
+    <section class="section" id="research">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="hero-title mb-4">User Research Insights</h2>
+            <p class="subtitle mb-12">We interviewed 40+ individuals across diverse demographics to understand their wardrobe challenges.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                <div class="card p-6">
+                    <h3 class="text-2xl font-bold mb-4">User Persona: Sarah, 28</h3>
+                    <div class="user-persona">
+                        <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Sarah" class="persona-image">
+                        <div>
+                            <p class="text-gray-300"><strong>Occupation:</strong> Marketing Manager</p>
+                            <p class="text-gray-300"><strong>Pain Points:</strong> Morning rush, multiple events, confidence in outfit choices</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300">"I have a closet full of clothes but still feel like I have nothing to wear. I waste so much time trying on different outfits before important meetings."</p>
+                </div>
+                
+                <div class="card p-6">
+                    <h3 class="text-2xl font-bold mb-4">User Persona: James, 35</h3>
+                    <div class="user-persona">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="James" class="persona-image">
+                        <div>
+                            <p class="text-gray-300"><strong>Occupation:</strong> Software Engineer</p>
+                            <p class="text-gray-300"><strong>Pain Points:</strong> Minimal fashion knowledge, desire for efficiency</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300">"I just want to look presentable without thinking about it. I'd pay for something that tells me exactly what to wear based on my schedule."</p>
+                </div>
+            </div>
+            
+            <div class="market-chart">
+                <h3 class="text-xl font-bold mb-4">Market Opportunity Analysis</h3>
+                <div class="flex justify-between items-end h-48 mt-8">
+                    <div class="text-center">
+                        <div class="chart-bar" style="height: 70%; left: 10%;" data-height="70"></div>
+                        <p class="mt-2">Fashion Tech</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="chart-bar" style="height: 85%; left: 25%;" data-height="85"></div>
+                        <p class="mt-2">Personal Styling</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="chart-bar" style="height: 60%; left: 40%;" data-height="60"></div>
+                        <p class="mt-2">Wardrobe Apps</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="chart-bar" style="height: 95%; left: 55%;" data-height="95"></div>
+                        <p class="mt-2">AI Solutions</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="chart-bar" style="height: 75%; left: 70%;" data-height="75"></div>
+                        <p class="mt-2">Sustainability</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="chart-bar" style="height: 90%; left: 85%;" data-height="90"></div>
+                        <p class="mt-2">Our Solution</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution -->
+    <section class="section" id="solution">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="hero-title mb-4">Our Revolutionary Solution</h2>
+            <p class="subtitle mb-12">StyleSage AI combines computer vision, machine learning, and behavioral psychology to eliminate wardrobe decision fatigue.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <div class="card p-6 mb-6">
+                        <div class="feature-icon">
+                            <i class="fas fa-camera"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Smart Wardrobe Scanning</h3>
+                        <p class="text-gray-300">Our app uses your phone's camera to digitally catalog your entire wardrobe in minutes.</p>
+                    </div>
+                    
+                    <div class="card p-6 mb-6">
+                        <div class="feature-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">AI Personal Stylist</h3>
+                        <p class="text-gray-300">Our algorithm learns your style preferences and suggests perfect outfits for any occasion.</p>
+                    </div>
+                    
+                    <div class="card p-6">
+                        <div class="feature-icon">
+                            <i class="fas fa-cloud-sun"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Context-Aware Recommendations</h3>
+                        <p class="text-gray-300">Integrates with your calendar and weather data to suggest appropriate outfits automatically.</p>
+                    </div>
+                </div>
+                
+                <div class="demo-image">
+                    <img src="https://images.unsplash.com/photo-1556656793-08538906a9f8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="App Interface">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology -->
+    <section class="section" id="technology">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="hero-title mb-4">Advanced Technology Stack</h2>
+            <p class="subtitle mb-12">Built with cutting-edge technologies to deliver an unparalleled user experience.</p>
+            
+            <div class="tech-stack">
+                <div class="tech-item">
+                    <i class="fab fa-python tech-icon"></i>
+                    <h3 class="font-bold">Python</h3>
+                    <p class="text-gray-300 text-sm mt-2">Machine Learning & Backend</p>
+                </div>
+                <div class="tech-item">
+                    <i class="fab fa-react tech-icon"></i>
+                    <h3 class="font-bold">React Native</h3>
+                    <p class="text-gray-300 text-sm mt-2">Cross-platform Mobile App</p>
+                </div>
+                <div class="tech-item">
+                    <i class="fas fa-brain tech-icon"></i>
+                    <h3 class="font-bold">TensorFlow</h3>
+                    <p class="text-gray-300 text-sm mt-2">Computer Vision & AI</p>
+                </div>
+                <div class="tech-item">
+                    <i class="fas fa-cloud tech-icon"></i>
+                    <h3 class="font-bold">AWS</h3>
+                    <p class="text-gray-300 text-sm mt-2">Cloud Infrastructure</p>
+                </div>
+                <div class="tech-item">
+                    <i class="fas fa-database tech-icon"></i>
+                    <h3 class="font-bold">MongoDB</h3>
+                    <p class="text-gray-300 text-sm mt-2">NoSQL Database</p>
+                </div>
+                <div class="tech-item">
+                    <i class="fab fa-node-js tech-icon"></i>
+                    <h3 class="font-bold">Node.js</h3>
+                    <p class="text-gray-300 text-sm mt-2">API Development</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Business Model -->
+    <section class="section" id="business">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="hero-title mb-4">Sustainable Business Model</h2>
+            <p class="subtitle mb-12">Multiple revenue streams designed for rapid growth and profitability.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="card p-6 text-center">
+                    <div class="feature-icon mx-auto">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Freemium Model</h3>
+                    <p class="text-gray-300 mb-4">Basic features free, premium styling and analytics for $9.99/month</p>
+                    <div class="stat-number">70%</div>
+                    <p class="text-gray-300">Projected conversion rate</p>
+                </div>
+                
+                <div class="card p-6 text-center">
+                    <div class="feature-icon mx-auto">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Partnership Revenue</h3>
+                    <p class="text-gray-300 mb-4">Affiliate commissions from fashion retailers and brands</p>
+                    <div class="stat-number">15%</div>
+                    <p class="text-gray-300">Average commission rate</p>
+                </div>
+                
+                <div class="card p-6 text-center">
+                    <div class="feature-icon mx-auto">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Data Insights</h3>
+                    <p class="text-gray-300 mb-4">Anonymized fashion trend data for retailers and designers</p>
+                    <div class="stat-number">$500K</div>
+                    <p class="text-gray-300">Annual projected revenue</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Implementation Plan -->
+    <section class="section" id="implementation">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="hero-title mb-4">Implementation Timeline</h2>
+            <p class="subtitle mb-12">Strategic rollout plan designed for maximum impact and scalability.</p>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="text-secondary font-bold mb-2">Phase 1: Q1 2025</div>
+                        <h3 class="text-xl font-bold mb-2">MVP Development</h3>
+                        <p class="text-gray-300">Core app development, basic AI styling, limited user testing (100 users)</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="text-secondary font-bold mb-2">Phase 2: Q2 2026</div>
+                        <h3 class="text-xl font-bold mb-2">Beta Launch</h3>
+                        <p class="text-gray-300">Expanded feature set, iOS & Android launch, 1,000+ users</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="text-secondary font-bold mb-2">Phase 3: Q3 2027</div>
+                        <h3 class="text-xl font-bold mb-2">Market Expansion</h3>
+                        <p class="text-gray-300">Partnership integrations, advanced AI features, 10,000+ users</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="text-secondary font-bold mb-2">Phase 4: Q4 2028</div>
+                        <h3 class="text-xl font-bold mb-2">Scale & Monetize</h3>
+                        <p class="text-gray-300">Premium features rollout, international expansion, 50,000+ users</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team -->
+    <section class="section" id="team">
+        <div class="max-w-6xl mx-auto text-center">
+            <h2 class="hero-title mb-4">Our World-Class Team</h2>
+            <p class="subtitle mb-12">Experienced professionals with expertise in AI, fashion, and business development.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="card p-6">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="CEO" class="w-32 h-32 rounded-full mx-auto mb-4 object-cover">
+                    <h3 class="text-xl font-bold mb-2">Alex Johnson</h3>
+                    <p class="text-secondary mb-3">CEO & Founder</p>
+                    <p class="text-gray-300">Former Product Lead at Google, 10+ years in AI and consumer apps</p>
+                </div>
+                
+                <div class="card p-6">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="CTO" class="w-32 h-32 rounded-full mx-auto mb-4 object-cover">
+                    <h3 class="text-xl font-bold mb-2">Dr. Sarah Chen</h3>
+                    <p class="text-secondary mb-3">CTO</p>
+                    <p class="text-gray-300">PhD in Computer Vision, previously at Amazon AI Research</p>
+                </div>
+                
+                <div class="card p-6">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="CFO" class="w-32 h-32 rounded-full mx-auto mb-4 object-cover">
+                    <h3 class="text-xl font-bold mb-2">Michael Rodriguez</h3>
+                    <p class="text-secondary mb-3">CFO</p>
+                    <p class="text-gray-300">Former VP of Finance at Uber, expertise in scaling startups</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="section" id="cta">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="hero-title mb-4">Join the Fashion Revolution</h2>
+            <p class="subtitle mb-8">We're seeking $2M in seed funding to transform how people interact with their wardrobes.</p>
+            
+            <div class="flex flex-wrap justify-center gap-6 mt-8">
+                <button class="px-8 py-4 bg-secondary text-primary font-bold rounded-full hover:bg-opacity-90 transition-all transform hover:scale-105">
+                    Request Investor Deck
+                </button>
+                <button class="px-8 py-4 border border-secondary text-secondary font-bold rounded-full hover:bg-secondary hover:bg-opacity-10 transition-all">
+                    Schedule Demo
+                </button>
+            </div>
+            
+            <div class="mt-12 text-gray-400">
+                <p>© 2024 StyleSage AI. All rights reserved.</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // GSAP Animations
+        gsap.registerPlugin(ScrollTrigger);
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            // Animate cards on scroll
+            gsap.utils.toArray('.card').forEach(card => {
+                gsap.fromTo(card, 
+                    { opacity: 0, y: 50 },
+                    {
+                        opacity: 1,
+                        y: 0,
+                        duration: 0.8,
+                        scrollTrigger: {
+                            trigger: card,
+                            start: 'top 80%',
+                            toggleActions: 'play none none reverse'
+                        }
+                    }
+                );
+            });
+            
+            // Animate timeline items
+            gsap.utils.toArray('.timeline-item').forEach(item => {
+                gsap.fromTo(item, 
+                    { opacity: 0, x: item.classList.contains('timeline-item') && 
+                        window.innerWidth > 768 ? 
+                        (item.classList.contains('timeline-item:nth-child(odd)') ? -100 : 100) : 0 },
+                    {
+                        opacity: 1,
+                        x: 0,
+                        duration: 1,
+                        scrollTrigger: {
+                            trigger: item,
+                            start: 'top 80%',
+                            toggleActions: 'play none none reverse'
+                        }
+                    }
+                );
+            });
+            
+            // Animate chart bars
+            gsap.utils.toArray('.chart-bar').forEach(bar => {
+                const height = bar.getAttribute('data-height');
+                gsap.fromTo(bar,
+                    { height: '0%' },
+                    {
+                        height: `${height}%`,
+                        duration: 1.5,
+                        ease: 'power2.out',
+                        scrollTrigger: {
+                            trigger: bar.parentElement.parentElement,
+                            start: 'top 70%',
+                            toggleActions: 'play none none reverse'
+                        }
+                    }
+                );
+            });
+            
+            // Animate tech stack items
+            gsap.utils.toArray('.tech-item').forEach((item, i) => {
+                gsap.fromTo(item,
+                    { opacity: 0, scale: 0.8 },
+                    {
+                        opacity: 1,
+                        scale: 1,
+                        duration: 0.5,
+                        delay: i * 0.1,
+                        scrollTrigger: {
+                            trigger: item.parentElement,
+                            start: 'top 70%',
+                            toggleActions: 'play none none reverse'
+                        }
+                    }
+                );
+            });
+        });
+    </script>
+</body>
+</html>
